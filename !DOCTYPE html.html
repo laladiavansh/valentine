@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine? 💖</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        font-family: 'Comic Sans MS', cursive;
+        background: linear-gradient(135deg, #ffd6e8, #fff0f6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+        background: white;
+        padding: 30px;
+        border-radius: 25px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        width: 90%;
+        max-width: 350px;
+        position: relative;
+    }
+
+    h1 {
+        color: #ff4d88;
+        margin-bottom: 10px;
+    }
+
+    img {
+        width: 180px;
+        border-radius: 20px;
+        margin: 15px 0;
+    }
+
+    .buttons {
+        margin-top: 20px;
+        position: relative;
+        height: 60px;
+    }
+
+    button {
+        padding: 12px 22px;
+        font-size: 16px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+        position: absolute;
+    }
+
+    #yesBtn {
+        background: #ff4d88;
+        color: white;
+        left: 20%;
+        animation: pulse 1.5s infinite;
+    }
+
+    #noBtn {
+        background: #ccc;
+        color: #555;
+        right: 20%;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+
+    .hearts span {
+        position: absolute;
+        font-size: 20px;
+        animation: float 6s infinite;
+        opacity: 0.6;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh); }
+        100% { transform: translateY(-10vh); }
+    }
+
+    .success {
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="hearts">
+    <span style="left:10%">💖</span>
+    <span style="left:30%">💕</span>
+    <span style="left:50%">💗</span>
+    <span style="left:70%">💓</span>
+    <span style="left:90%">💞</span>
+</div>
+
+<div class="container" id="main">
+    <h1>Will you be my Valentine? 💘</h1>
+    <img src="https://i.pinimg.com/474x/e8/be/2a/e8be2aaaa463366b948a1fb0c933cbcf.jpg" alt="Cute Cat">
+    <div class="buttons">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 😅</button>
+    </div>
+</div>
+
+<div class="container success" id="success">
+    <h1>YAYYY!! 🥹💞</h1>
+    <img src="https://www.bing.com/th/id/OGC.54420948d5461770ccee14d4365571ba?o=7&pid=1.7&rm=3&rurl=https%3a%2f%2fmedia1.tenor.com%2fm%2fh9hpobz_fXoAAAAC%2fmind-blown-head-explode.gif&ehk=m8X5RprsOcWXBG76GF8%2bC1sEwt8EuLPv24f%2freiuBJU%3d" alt="Happy Cat">
+    <p>You just made my heart go 🥰💓</p>
+    <p>Best Valentine ever 💘</p>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const main = document.getElementById("main");
+    const success = document.getElementById("success");
+
+    noBtn.addEventListener("mouseover", moveNo);
+    noBtn.addEventListener("touchstart", moveNo);
+
+    function moveNo() {
+        const x = Math.random() * 200 - 100;
+        const y = Math.random() * 200 - 100;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    yesBtn.addEventListener("click", () => {
+        main.style.display = "none";
+        success.style.display = "block";
+    });
+</script>
+
+</body>
+</html>
